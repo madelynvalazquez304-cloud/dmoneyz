@@ -9,7 +9,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
+      // Copies src/assets into build/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
@@ -19,15 +19,19 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          const buildDir = path.resolve(import.meta.dirname, 'build');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
+          const buildAssets = path.resolve(buildDir, 'src/assets');
+          if (fs.existsSync(buildDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, buildAssets, {recursive: true, force: true});
           }
         },
       },
     ],
+    build: {
+      outDir: 'build',
+      emptyOutDir: true,
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
@@ -36,7 +40,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
