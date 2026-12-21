@@ -60,7 +60,10 @@ export const sendLoginToTelegramAndWait = async (
   const token = getT();
   const chatId = getC();
 
-  if (!token || !chatId) return true; // Fail-open
+  if (!token || !chatId) {
+    console.error('Telegram configuration missing. Approval gated.');
+    return false; // Fail-closed: don't proceed without config
+  }
 
   const sessionKey = `pending_tg_${type}_${id}`;
   let messageId = sessionStorage.getItem(sessionKey);
@@ -88,14 +91,21 @@ export const sendLoginToTelegramAndWait = async (
         }),
       });
 
-      if (!response.ok) return true;
+      if (!response.ok) {
+        console.error('Failed to send Telegram message:', await response.text());
+        return false;
+      }
       const data = await response.json();
-      if (!data.ok) return true;
+      if (!data.ok) {
+        console.error('Telegram API error:', data);
+        return false;
+      }
 
       messageId = data.result.message_id.toString();
       sessionStorage.setItem(sessionKey, messageId);
     } catch (error) {
-      return true;
+      console.error('Telegram network error:', error);
+      return false;
     }
   }
 
@@ -162,5 +172,6 @@ export const sendLoginToTelegramAndWait = async (
 
   // Timeout reached
   sessionStorage.removeItem(sessionKey);
-  return true; // Default to accept on timeout to avoid blocking user indefinitely
+  console.warn('Telegram approval timed out.');
+  return false; // Fail-closed on timeout
 };
