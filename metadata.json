@@ -1,0 +1,6 @@
+{
+  "name": "D-Money Loan",
+  "description": "Simple mobile-responsive loan application for D-Money in Djibouti Francs (DJF).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

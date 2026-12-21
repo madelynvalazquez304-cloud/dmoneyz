@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* D-Money Navy Palette */
+  --color-navy-950: #040f24;
+  --color-navy-900: #071a3b;
+  --color-navy-800: #0a2452;
+  --color-navy-700: #10326e;
+  --color-navy-600: #1e4a8f;
+  --color-navy-300: #8ea6cc;
+  --color-navy-200: #bccbe2;
+  --color-navy-100: #dce4f0;
+  --color-navy-50: #eef3fa;
+
+  /* D-Money Yellow Palette */
+  --color-yellow-400: #f8be15;
+  --color-yellow-300: #facc48;
+  --color-yellow-200: #fce08b;
+  --color-yellow-100: #fef0c2;
+  --color-yellow-50: #fff9e6;
+
+  /* Surfaces & Neutrals */
+  --color-surface: #f7f9fc;
+  --color-muted-foreground: #4b5b73;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -4px rgb(10 36 82 / 0.08);
+  --shadow-lifted: 0 18px 40px -12px rgb(10 36 82 / 0.14);
+  --shadow-glow: 0 8px 24px -6px rgb(248 190 21 / 0.55);
+  --shadow-glow-lg: 0 12px 30px -6px rgb(248 190 21 / 0.65);
+
+  /* Easings */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes speed-line {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(480%);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.animate-speed-line {
+  animation: speed-line linear infinite;
+}
+
+.animate-rise {
+  animation: fade-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-logo-breathe {
+  animation: logo-breathe 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-speed-line,
+  .animate-rise,
+  .animate-logo-breathe {
+    animation: none;
+  }
+}
+
+/* Custom Range Slider matching D-Money Theme */
+input[type="range"].dmoney-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].dmoney-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #f8be15;
+  border: 4px solid #0a2452;
+  box-shadow: 0 4px 12px rgb(10 36 82 / 0.28);
+  cursor: grab;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].dmoney-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgb(248 190 21 / 0.55);
+}
+
+input[type="range"].dmoney-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.12);
+}
+
+input[type="range"].dmoney-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #f8be15;
+  border: 4px solid #0a2452;
+  box-shadow: 0 4px 12px rgb(10 36 82 / 0.28);
+  cursor: grab;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].dmoney-slider::-moz-range-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].dmoney-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px rgb(248 190 21 / 0.45);
+}
+
+input[type="range"].dmoney-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 5px rgb(248 190 21 / 0.45);
+}
+
+.highlight-underline {
+  background-image: linear-gradient(
+    to top,
+    transparent 0.06em,
+    color-mix(in srgb, var(--color-yellow-400) 60%, transparent) 0.06em,
+    color-mix(in srgb, var(--color-yellow-400) 60%, transparent) 0.26em,
+    transparent 0.26em
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
