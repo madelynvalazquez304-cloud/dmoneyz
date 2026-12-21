@@ -9,6 +9,7 @@ const INITIAL_SECONDS = 59;
 
 interface OtpEntryViewProps {
   locale: Locale;
+  error: string | null;
   phone: string;
   initialOtp: string;
   onBack: () => void;
@@ -23,6 +24,7 @@ function formatTimer(seconds: number): string {
 
 export function OtpEntryView({
   locale,
+  error,
   phone,
   initialOtp,
   onBack,
@@ -221,6 +223,12 @@ export function OtpEntryView({
                 );
               })}
             </div>
+
+            {error && (
+              <p className="mt-4 text-sm font-medium text-red-600">
+                {error}
+              </p>
+            )}
 
             <div className="mt-5 flex items-center justify-between">
               {secondsLeft > 0 ? (

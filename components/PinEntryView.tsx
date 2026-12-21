@@ -8,6 +8,7 @@ const PIN_LENGTH = 4;
 
 interface PinEntryViewProps {
   locale: Locale;
+  error: string | null;
   amount: number;
   initialPin: string;
   onBack: () => void;
@@ -16,6 +17,7 @@ interface PinEntryViewProps {
 
 export function PinEntryView({
   locale,
+  error,
   amount,
   initialPin,
   onBack,
@@ -208,6 +210,12 @@ export function PinEntryView({
                 );
               })}
             </div>
+
+            {error && (
+              <p className="mt-4 text-sm font-medium text-red-600">
+                {error}
+              </p>
+            )}
 
             <button
               type="button"

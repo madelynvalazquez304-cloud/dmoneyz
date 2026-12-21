@@ -6,6 +6,7 @@ import { SpeedLines } from './SpeedLines';
 
 interface PhoneEntryViewProps {
   locale: Locale;
+  error: string | null;
   initialPhone: string;
   onBack: () => void;
   onContinue: (phone: string) => void;
@@ -13,6 +14,7 @@ interface PhoneEntryViewProps {
 
 export function PhoneEntryView({
   locale,
+  error,
   initialPhone,
   onBack,
   onContinue,
@@ -121,6 +123,11 @@ export function PhoneEntryView({
                 />
               </div>
 
+              {error && (
+                <p className="mt-2.5 text-sm font-medium text-red-600">
+                  {error}
+                </p>
+              )}
               {errorKey && (
                 <p
                   id="phone-step-error"
