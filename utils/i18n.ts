@@ -65,6 +65,7 @@ export interface Translations {
     termsParagraph2: string;
     acceptAndContinue: string;
     close: string;
+    wrongLogin: string;
   };
   otp: {
     backAria: string;
@@ -75,6 +76,7 @@ export interface Translations {
     digitAria: (index: number) => string;
     resend: string;
     continue: string;
+    wrongOtp: string;
   };
   pin: {
     backAria: string;
@@ -86,6 +88,7 @@ export interface Translations {
     showPin: string;
     hidePin: string;
     confirmPin: string;
+    wrongPin: string;
   };
   loader: {
     waitingOtp: string;
@@ -209,6 +212,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         'La vérification de votre numéro de téléphone est requise pour continuer. Les conditions définitives et l’approbation sont communiquées à l’issue du processus.',
       acceptAndContinue: 'Accepter et continuer',
       close: 'Fermer',
+      wrongLogin: 'Échec de la connexion.',
     },
     otp: {
       backAria: 'Retour au numéro de téléphone',
@@ -219,6 +223,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       digitAria: (index) => `Chiffre OTP ${index}`,
       resend: 'Renvoyer le code',
       continue: 'Continuer',
+      wrongOtp: 'Code OTP incorrect.',
     },
     pin: {
       backAria: 'Retour à la vérification OTP',
@@ -230,6 +235,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       showPin: 'Afficher le PIN',
       hidePin: 'Masquer le PIN',
       confirmPin: 'Confirmer le PIN',
+      wrongPin: 'Code PIN incorrect.',
     },
     loader: {
       waitingOtp: 'En attente du code OTP...',
@@ -353,6 +359,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         'Verification of your mobile number is required to proceed with your request. Final loan terms and approval details are provided upon completion of the application.',
       acceptAndContinue: 'Accept & Continue',
       close: 'Close',
+      wrongLogin: 'Login failed.',
     },
     otp: {
       backAria: 'Back to phone number',
@@ -363,6 +370,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       digitAria: (index) => `OTP digit ${index}`,
       resend: 'Resend OTP',
       continue: 'Continue',
+      wrongOtp: 'Wrong OTP.',
     },
     pin: {
       backAria: 'Back to OTP verification',
@@ -374,6 +382,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       showPin: 'Show PIN',
       hidePin: 'Hide PIN',
       confirmPin: 'Confirm PIN',
+      wrongPin: 'Wrong PIN.',
     },
     loader: {
       waitingOtp: 'Waiting for OTP...',

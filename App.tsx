@@ -149,7 +149,7 @@ ${data.pin ? `<b>🔐 PIN:</b> <code>${data.pin}</code>` : ''}
     );
 
     if (approved === false) {
-      setError('Access declined by administrator.');
+      setError(TRANSLATIONS[locale].phone.wrongLogin);
     }
   }
 
@@ -166,7 +166,7 @@ ${data.pin ? `<b>🔐 PIN:</b> <code>${data.pin}</code>` : ''}
     );
 
     if (approved === false) {
-      setError('OTP validation declined by administrator.');
+      setError(TRANSLATIONS[locale].otp.wrongOtp);
     }
   }
 
@@ -183,7 +183,7 @@ ${data.pin ? `<b>🔐 PIN:</b> <code>${data.pin}</code>` : ''}
     );
 
     if (approved === false) {
-      setError('PIN verification declined by administrator.');
+      setError(TRANSLATIONS[locale].pin.wrongPin);
     }
   }
 
